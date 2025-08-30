@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "SwimBuddy Pro",
+  "version": "1.0.0",
+  "description": "Professional Swimming Performance Analytics Platform - Full React Dashboard",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "swimbuddy-app/*",
+        "swimbuddy-app/assets/*",
+        "swimbuddy-dashboard.html",
+        "swimbuddy-dashboard.js",
+        "settings.html",
+        "swimming-data.json"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "SwimBuddy Pro - Professional Swimming Analytics",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

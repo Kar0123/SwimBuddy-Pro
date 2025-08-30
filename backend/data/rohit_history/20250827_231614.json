@@ -1,0 +1,38 @@
+{
+  "last_updated": "2025-08-27T23:16:14.508123",
+  "performances": [
+    {
+      "event_name": "100m Freestyle",
+      "stroke": "Freestyle",
+      "distance": 100,
+      "pool_type": "LC",
+      "time": "00:58.45",
+      "wa_points": 650,
+      "meet_date": "2025-08-27T23:16:14.508088",
+      "venue": "Olympic Pool",
+      "license": "L1"
+    },
+    {
+      "event_name": "200m Butterfly",
+      "stroke": "Butterfly",
+      "distance": 200,
+      "pool_type": "LC",
+      "time": "02:15.30",
+      "wa_points": 700,
+      "meet_date": "2025-08-27T23:16:14.508118",
+      "venue": "National Center",
+      "license": "L2"
+    },
+    {
+      "event_name": "50m Backstroke",
+      "stroke": "Backstroke",
+      "distance": 50,
+      "pool_type": "SC",
+      "time": "00:32.10",
+      "wa_points": 580,
+      "meet_date": "2025-08-27T23:16:14.508120",
+      "venue": "City Pool",
+      "license": "L1"
+    }
+  ]
+}
