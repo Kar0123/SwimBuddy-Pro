@@ -1,6 +1,5 @@
 const { app, BrowserWindow, Menu, shell, dialog, ipcMain } = require('electron');
 const path = require('path');
-const isDev = process.env.NODE_ENV === 'development';
 
 // Keep a global reference of the window object
 let mainWindow;
@@ -12,40 +11,40 @@ function createWindow() {
     height: 1000,
     minWidth: 1200,
     minHeight: 800,
-    frame: false,              // Remove window frame for modern look
-    titleBarStyle: 'hidden',   // Hide title bar but keep traffic lights (macOS)
-    titleBarOverlay: true,     // Allow custom title bar overlay
-    transparent: false,        // Set to true for transparent background
-    backgroundColor: '#1a202c', // Dark background color
+    frame: true,              // Keep frame for now
+    titleBarStyle: 'default',
+    transparent: false,        
+    backgroundColor: '#1a202c',
     webPreferences: {
       nodeIntegration: true,
       contextIsolation: false,
       enableRemoteModule: false,
-      webSecurity: false, // Disable web security for local files
-      preload: path.join(__dirname, 'preload.js') // Add preload script
+      webSecurity: false
     },
     show: false, // Don't show until ready
-    autoHideMenuBar: true,     // Hide menu bar for cleaner look
+    autoHideMenuBar: true,
     resizable: true,
     maximizable: true,
     fullscreenable: true
   });
 
-  // Load the app
-  const startUrl = isDev 
-    ? 'http://localhost:5180' 
-    : `file://${path.join(__dirname, 'dist/index.html')}`;
-    
-  mainWindow.loadURL(startUrl);
+  // Load the built app using loadFile instead of loadURL
+  const htmlPath = path.join(__dirname, 'dist', 'index.html');
+  
+  mainWindow.loadFile(htmlPath).then(() => {
+    console.log('Successfully loaded index.html');
+  }).catch(err => {
+    console.error('Failed to load index.html:', err);
+    // If loading the built file fails, show an error
+    dialog.showErrorBox('Loading Error', `Failed to load the application: ${err.message}`);
+  });
 
   // Show window when ready to prevent visual flash
   mainWindow.once('ready-to-show', () => {
     mainWindow.show();
     
     // Focus on the window
-    if (isDev) {
-      mainWindow.webContents.openDevTools();
-    }
+    mainWindow.focus();
   });
 
   // Handle window closed
@@ -60,7 +59,7 @@ function createWindow() {
   });
 }
 
-// Create menu
+// Create a simple menu
 function createMenu() {
   const template = [
     {
@@ -79,14 +78,6 @@ function createMenu() {
         },
         { type: 'separator' },
         {
-          label: 'Refresh Dashboard',
-          accelerator: 'CmdOrCtrl+R',
-          click: () => {
-            mainWindow.reload();
-          }
-        },
-        { type: 'separator' },
-        {
           label: 'Quit',
           accelerator: process.platform === 'darwin' ? 'Cmd+Q' : 'Ctrl+Q',
           click: () => {
@@ -99,45 +90,10 @@ function createMenu() {
       label: 'View',
       submenu: [
         {
-          label: 'Zoom In',
-          accelerator: 'CmdOrCtrl+Plus',
+          label: 'Reload',
+          accelerator: 'CmdOrCtrl+R',
           click: () => {
-            const contents = mainWindow.webContents;
-            contents.setZoomFactor(contents.getZoomFactor() + 0.1);
-          }
-        },
-        {
-          label: 'Zoom Out',
-          accelerator: 'CmdOrCtrl+-',
-          click: () => {
-            const contents = mainWindow.webContents;
-            contents.setZoomFactor(contents.getZoomFactor() - 0.1);
-          }
-        },
-        {
-          label: 'Reset Zoom',
-          accelerator: 'CmdOrCtrl+0',
-          click: () => {
-            mainWindow.webContents.setZoomFactor(1);
-          }
-        },
-        { type: 'separator' },
-        {
-          label: 'Toggle Fullscreen',
-          accelerator: 'F11',
-          click: () => {
-            mainWindow.setFullScreen(!mainWindow.isFullScreen());
-          }
-        }
-      ]
-    },
-    {
-      label: 'Help',
-      submenu: [
-        {
-          label: 'Learn More',
-          click: () => {
-            shell.openExternal('https://github.com/your-repo/swimbuddy-pro');
+            mainWindow.reload();
           }
         },
         {
@@ -160,31 +116,6 @@ app.whenReady().then(() => {
   createWindow();
   createMenu();
 
-  // Window control IPC handlers
-  ipcMain.handle('window-minimize', () => {
-    mainWindow.minimize();
-  });
-
-  ipcMain.handle('window-maximize', () => {
-    if (mainWindow.isMaximized()) {
-      mainWindow.unmaximize();
-    } else {
-      mainWindow.maximize();
-    }
-  });
-
-  ipcMain.handle('window-close', () => {
-    mainWindow.close();
-  });
-
-  ipcMain.handle('window-toggle-maximize', () => {
-    if (mainWindow.isMaximized()) {
-      mainWindow.unmaximize();
-    } else {
-      mainWindow.maximize();
-    }
-  });
-
   app.on('activate', () => {
     // On macOS, re-create a window when the dock icon is clicked
     if (BrowserWindow.getAllWindows().length === 0) {
@@ -198,13 +129,4 @@ app.on('window-all-closed', () => {
   if (process.platform !== 'darwin') {
     app.quit();
   }
-});
-
-// Security: Prevent navigation to external websites
-app.on('web-contents-created', (event, contents) => {
-  contents.on('will-navigate', (navigationEvent, url) => {
-    if (!url.startsWith('http://localhost:5180') && !url.startsWith('file://')) {
-      navigationEvent.preventDefault();
-    }
-  });
 });
