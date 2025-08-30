@@ -1,0 +1,5 @@
+node_modules
+dist-electron
+.git
+*.log
+backup_exclude.txt

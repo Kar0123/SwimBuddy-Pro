@@ -853,7 +853,7 @@ const KidDashboard = () => {
             </VStack>
           </Box>
 
-          {/* Enhanced Personal Best Times */}
+          {/* Enhanced Personal Best Times - Compact Version */}
           <Box w="full">
             <Heading 
               size="lg" 
@@ -864,22 +864,22 @@ const KidDashboard = () => {
             >
               🏆 Your Best Times
             </Heading>
-            <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} spacing={6}>
+            <SimpleGrid columns={{ base: 1, md: 2, lg: 4 }} spacing={4}>
               {getBestTimes().map((record, index) => (
                 <Box 
                   key={index}
                   bg="white"
-                  p={6}
-                  borderRadius="xl"
-                  boxShadow="0 4px 20px rgba(0, 0, 0, 0.08)"
+                  p={4}
+                  borderRadius="lg"
+                  boxShadow="0 2px 12px rgba(0, 0, 0, 0.06)"
                   border="1px solid"
                   borderColor="gray.100"
                   position="relative"
                   overflow="hidden"
-                  transition="all 0.3s ease"
+                  transition="all 0.2s ease"
                   _hover={{ 
-                    transform: "translateY(-4px)", 
-                    boxShadow: "0 8px 30px rgba(0, 0, 0, 0.12)",
+                    transform: "translateY(-2px)", 
+                    boxShadow: "0 4px 20px rgba(0, 0, 0, 0.1)",
                     borderColor: `${getStrokeColor(record.stroke)}.200`
                   }}
                   _before={{
@@ -891,82 +891,69 @@ const KidDashboard = () => {
                     height: '3px',
                     bg: `${getStrokeColor(record.stroke)}.400`,
                   }}
+                  maxW="280px"
+                  h="200px"
                 >
-                  <VStack align="start" spacing={3}>
+                  <VStack align="start" spacing={2} h="full" justify="space-between">
                     <HStack justify="space-between" w="full">
                       <Badge 
                         colorScheme={getStrokeColor(record.stroke)}
-                        fontSize="sm"
-                        px={3}
+                        fontSize="xs"
+                        px={2}
                         py={1}
-                        borderRadius="lg"
+                        borderRadius="md"
                         fontWeight="bold"
                       >
-                        {getStrokeEmoji(record.stroke)} {record.stroke}
+                        {getStrokeEmoji(record.stroke)} {record.stroke.split(' ')[0]}
                       </Badge>
                       <Badge 
                         variant="outline" 
                         colorScheme="gray" 
                         fontSize="xs"
-                        borderRadius="lg"
+                        borderRadius="md"
                         fontWeight="medium"
                       >
                         {record.pool_type}
                       </Badge>
                     </HStack>
                     
-                    <Box>
+                    <VStack align="start" spacing={1} flex="1">
                       <Text 
-                        fontSize="2xl" 
+                        fontSize="lg" 
                         fontWeight="bold" 
                         color="gray.700"
                         lineHeight="1"
                       >
                         {record.distance}m
                       </Text>
-                      <Text fontSize="sm" color="gray.500" fontWeight="medium">
-                        Distance
-                      </Text>
-                    </Box>
-                    
-                    <Box>
+                      
                       <Text 
-                        fontSize="3xl" 
+                        fontSize="xl" 
                         fontWeight="bold" 
                         color={`${getStrokeColor(record.stroke)}.600`}
                         lineHeight="1"
                       >
                         {record.time}
                       </Text>
-                      <Text fontSize="sm" color="gray.500" fontWeight="medium">
+                      <Text fontSize="xs" color="gray.500" fontWeight="medium">
                         Personal Best
                       </Text>
-                    </Box>
+                    </VStack>
                     
-                    <HStack justify="space-between" w="full" pt={2}>
-                      <VStack align="start" spacing={0}>
-                        <Text fontSize="lg" fontWeight="bold" color={`${getStrokeColor(record.stroke)}.600`}>
-                          {record.wa_points}
+                    <VStack align="start" spacing={1} w="full">
+                      <HStack justify="space-between" w="full">
+                        <Text fontSize="sm" fontWeight="bold" color={`${getStrokeColor(record.stroke)}.600`}>
+                          {record.wa_points} pts
                         </Text>
-                        <Text fontSize="xs" color="gray.500" fontWeight="medium">
-                          WA Points
+                        <Text fontSize="xs" color="gray.600">
+                          {new Date(record.meet_date).toLocaleDateString('en-GB', { month: 'short', day: 'numeric' })}
                         </Text>
-                      </VStack>
-                      <VStack align="end" spacing={0}>
-                        <Text fontSize="sm" color="gray.700" fontWeight="bold">
-                          {new Date(record.meet_date).toLocaleDateString('en-GB')}
-                        </Text>
-                        <Text fontSize="xs" color="gray.500">
-                          Date
-                        </Text>
-                      </VStack>
-                    </HStack>
-                    
-                    <Box bg="gray.50" p={3} borderRadius="lg" mt={2}>
-                      <Text fontSize="xs" color="gray.600" fontWeight="medium" noOfLines={2}>
-                        📍 {record.venue}
+                      </HStack>
+                      
+                      <Text fontSize="xs" color="gray.500" fontWeight="medium" noOfLines={1}>
+                        📍 {record.venue.length > 20 ? record.venue.substring(0, 20) + '...' : record.venue}
                       </Text>
-                    </Box>
+                    </VStack>
                   </VStack>
                 </Box>
               ))}
